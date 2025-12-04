@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Quiz - Mathematics 2</title>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#000; color:#fff; }
+.header { text-align:center; padding:25px 10px; background: linear-gradient(135deg, #d4af37, #b8860b); color:#000; font-size:32px; font-weight:700; letter-spacing:1px; }
+.subheader { font-size:18px; font-weight:500; }
+.container { width:92%; max-width:900px; margin:30px auto; padding:20px; background:#111; border:2px solid #d4af37; border-radius:15px; box-shadow:0 0 20px rgba(212,175,55,0.6); }
+.timer-box { width:100%; background:#333; border-radius:10px; overflow:hidden; margin-bottom:20px; border:2px solid #d4af37; }
+.timer-fill { height:18px; width:100%; background:#d4af37; transition:width linear; }
+#timeText { text-align:right; margin-top:5px; font-size:16px; color:#d4af37; }
+.question { font-size:22px; font-weight:600; margin-bottom:20px; }
+.options button { width:100%; padding:15px; margin:10px 0; background:#222; border:2px solid #d4af37; color:#d4af37; font-size:16px; border-radius:10px; cursor:pointer; transition:0.3s; }
+.options button:hover { background:#d4af37; color:#000; }
+.options button.correct { background:green !important; color:#fff !important; border-color:green !important; }
+.options button.wrong { background:red !important; color:#fff !important; border-color:red !important; }
+#nextBtn { margin-top:20px; width:100%; padding:15px; background:#d4af37; border:none; color:#000; font-size:18px; border-radius:10px; cursor:pointer; font-weight:600; letter-spacing:1px; }
+#resultBox { display:none; text-align:center; margin-top:20px; padding:20px; background:#222; border-radius:10px; border:2px solid #d4af37; }
+#restartBtn { padding:12px 25px; background:#d4af37; border:none; border-radius:10px; font-size:18px; margin-top:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="header">SMART QUIZ - MATHEMATICS 2<br><span class='subheader'>Numbers, equations, logic fun</span></div>
+<div class="container">
+<div class="timer-box"><div class="timer-fill" id="timerBar"></div></div>
+<div id="timeText">Time Left: <span id="time">30</span>s</div>
+<div class="question" id="questionText"></div>
+<div class="options" id="optionsBox"></div>
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+<div id="resultBox">
+<h2>Your Score: <span id="scoreText"></span>/15</h2>
+<button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
+</div>
+</div>
+<script>
+const questions = [
+{q:"What is 12 + 15?", o:["25","27","28","26"], a:1},
+{q:"What is 8 x 7?", o:["54","56","58","64"], a:1},
+{q:"Solve: 5x = 20", o:["2","4","5","6"], a:1},
+{q:"What is the square of 9?", o:["81","72","91","99"], a:0},
+{q:"If 3y - 9 = 0, y = ?", o:["2","3","4","5"], a:1},
+{q:"What is 15 ÷ 3?", o:["3","4","5","6"], a:2},
+{q:"Simplify: 2(3 + 5)", o:["16","18","14","20"], a:0},
+{q:"What is 0.25 x 8?", o:["1","2","3","4"], a:3},
+{q:"Find the perimeter of a rectangle with length 7 and width 3", o:["18","20","21","22"], a:1},
+{q:"2^4 = ?", o:["8","12","16","14"], a:2},
+{q:"Perimeter of square with side 9?", o:["36","27","32","30"], a:0},
+{q:"Solve: x/5 = 3", o:["15","20","10","18"], a:0},
+{q:"What is 100 ÷ 4?", o:["20","25","30","15"], a:1},
+{q:"Simplify: 9 - (4 + 2)", o:["2","3","5","6"], a:1},
+{q:"What is 13 x 11?", o:["133","143","123","153"], a:1}
+];
+let index=0; let score=0; let timeLeft=30; let timer;
+function loadQuestion(){
+clearInterval(timer); timeLeft=30; document.getElementById("time").innerText=timeLeft; document.getElementById("timerBar").style.width="100%";
+timer=setInterval(()=>{timeLeft--; document.getElementById("time").innerText=timeLeft; document.getElementById("timerBar").style.width=(timeLeft/30*100)+"%"; if(timeLeft<=0){clearInterval(timer); nextQuestion();}},1000);
+let q=questions[index]; document.getElementById("questionText").innerText=(index+1)+". "+q.q; let optBox=document.getElementById("optionsBox"); optBox.innerHTML=''; q.o.forEach((opt,i)=>{let btn=document.createElement("button"); btn.innerText=opt; btn.onclick=()=>checkAnswer(i,btn); optBox.appendChild(btn);});}
+function checkAnswer(i,btn){ let correct=questions[index].a; document.querySelectorAll(".options button").forEach(b=>b.disabled=true); if(i===correct){btn.classList.add("correct"); score++;}else{btn.classList.add("wrong"); document.querySelectorAll(".options button")[correct].classList.add("correct");}}
+function nextQuestion(){index++; if(index>=questions.length){finishQuiz();} else{loadQuestion();}}
+function finishQuiz(){document.getElementById("resultBox").style.display="block"; document.getElementById("scoreText").innerText=score; document.getElementById("questionText").style.display="none"; document.getElementById("optionsBox").style.display="none"; document.getElementById("nextBtn").style.display="none"; document.getElementById("timeText").style.display="none"; document.querySelector(".timer-box").style.display="none";}
+function restartQuiz(){index=0; score=0; document.getElementById("resultBox").style.display="none"; document.getElementById("questionText").style.display="block"; document.getElementById("optionsBox").style.display="block"; document.getElementById("nextBtn").style.display="block"; document.getElementById("timeText").style.display="block"; document.querySelector(".timer-box").style.display="block"; loadQuestion();}
+loadQuestion();
+</script>
+</body>
+</html>

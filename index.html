@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Quiz - Golden Black Navbar</title>
+  <link rel="shorcut icon" href="icon.jpg">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+   
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background: #000;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid gold;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: gold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: gold;
+      font-size: 18px;
+      font-weight: 500;
+      position: relative;
+      padding: 5px;
+      transition: 0.3s;
+    }
+
+    ul li a:hover {
+      color: #fff;
+    }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: #111;
+      padding: 15px 0;
+      min-width: 180px;
+      border: 1px solid gold;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      animation: fadeIn 0.3s;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 20px;
+      display: block;
+      font-size: 16px;
+      color: gold;
+    }
+
+    .dropdown-menu a:hover {
+      background: gold;
+      color: black;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MOBILE MENU */
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      color: gold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 850px) {
+      ul {
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        flex-direction: column;
+        background: #000;
+        width: 100%;
+        padding: 30px 0;
+        border-top: 2px solid gold;
+        transition: 0.4s;
+      }
+
+      ul.active {
+        left: 0;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+
+      height: 100vh;
+      background: radial-gradient(circle at center,
+        rgba(255, 191, 0, 0.18),
+        rgba(0, 0, 0, 1)
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    /* Floating glowing particles */
+    .particle {
+      position: absolute;
+      background: rgba(255, 191, 0, 0.5);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: floatUp 6s linear infinite;
+      filter: blur(1px);
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-180px) scale(1.5); opacity: 0; }
+    }
+
+    /* Hero Text */
+    .hero h1 {
+      font-size: 58px;
+      font-weight: 700;
+      margin: 0;
+      animation: fadeIn 1.5s ease forwards;
+      background: linear-gradient(90deg, #ffbf00, #f4d67c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #fff;
+      font-size: 22px;
+      margin-top: 15px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .hero-buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    .btn {
+      padding: 14px 35px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .btn-start {
+      background: linear-gradient(90deg, #ffbf00, #d4a017);
+      color: #000;
+      box-shadow: 0 0 15px rgba(255, 191, 0, 0.5);
+    }
+
+    .btn-start:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 191, 0, 0.7);
+    }
+
+    .btn-explore {
+      background: transparent;
+      border: 2px solid #ffbf00;
+      color: #ffbf00;
+    }
+
+    .btn-explore:hover {
+      background: rgba(255, 191, 0, 0.2);
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 191, 0, 0.5);
+    }
+
+    @media(max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      .hero p { font-size: 18px; }
+      .btn { padding: 12px 25px; font-size: 16px; }
+    }
+
+/* ==============================
+   QUIZ GRID 16 CARDS SECTION
+================================ */
+.quiz-section {
+    padding: 70px 20px;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.quiz-title {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.quiz-title span {
+    background: linear-gradient(90deg, #ffcc33, #d4a017, #ffdf70);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.quiz-subtitle {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+/* Grid */
+.quiz-grid {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Card */
+.quiz-card {
+    background: #111;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    padding: 25px;
+    border-radius: 18px;
+    transition: 0.4s ease;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+}
+
+.quiz-card:hover {
+    transform: translateY(-8px);
+    border-color: gold;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.quiz-card h3 {
+    font-size: 1.4rem;
+    color: gold;
+}
+
+.quiz-card p {
+    color: #ddd;
+    margin: 10px 0 20px;
+    font-size: 0.95rem;
+}
+
+/* Start Quiz Button */
+.start-btn {
+    background: linear-gradient(90deg, #ffcc33, #d4a017);
+    color: #000;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.start-btn a{
+  text-decoration: none;
+  color: black;
+}
+.start-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 25px gold;
+}
+
+
+/* ===============================
+   LEADERBOARD GOLDEN BLACK STYLE
+================================= */
+.leaderboard-section {
+    padding: 70px 20px;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.leaderboard-title {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.leaderboard-title span {
+    background: linear-gradient(90deg, #ffcc33, #d4a017, #ffdf70);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.leaderboard-subtitle {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    color: #d3d3d3;
+}
+
+.leaderboard-container {
+    margin-top: 50px;
+    overflow-x: auto;
+}
+
+/* Table */
+.leaderboard-table {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    border-collapse: collapse;
+    background: #111;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+/* Table Header */
+.leaderboard-table thead {
+    background: linear-gradient(90deg, #ffcc33, #d4a017);
+}
+
+.leaderboard-table thead th {
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Table Body */
+.leaderboard-table tbody tr {
+    transition: 0.3s ease;
+}
+
+.leaderboard-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #e6e6e6;
+    font-size: 1.1rem;
+}
+
+.leaderboard-table tbody tr:hover {
+    background: rgba(255, 215, 0, 0.1);
+    transform: scale(1.01);
+}
+
+/* Medal Colors */
+.rank-1 {
+    color: gold;
+    font-weight: 700;
+}
+
+.rank-2 {
+    color: silver;
+    font-weight: 700;
+}
+
+.rank-3 {
+    color: #cd7f32; /* Bronze */
+    font-weight: 700;
+}
+
+
+/* =====================================
+   GOLDEN – BLACK ABOUT US SECTION
+====================================== */
+.about-section {
+    background: #000;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.about-title span {
+    background: linear-gradient(90deg, #ffcc33, #d4a017, #ffdf70);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Golden divider line */
+.gold-divider {
+    width: 150px;
+    height: 4px;
+    margin: 15px auto 30px;
+    background: linear-gradient(90deg, #ffcc33, #b4860b, #ffdf70);
+    border-radius: 5px;
+    box-shadow: 0 0 15px gold;
+}
+
+.about-text {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: auto;
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 50px;
+}
+
+/* Features */
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.feature-card {
+    background: #111;
+    padding: 25px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    transition: 0.4s ease;
+    box-shadow: 0 0 15px rgba(255,215,0,0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: gold;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+}
+
+.feature-card h3 {
+    font-size: 1.4rem;
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #ddd;
+    font-size: 0.95rem;
+}
+
+
+/* ===========================================
+   GOLDEN–BLACK CONTACT US SECTION
+=========================================== */
+.contact-section {
+    padding: 80px 20px;
+    background: #000;
+    color: white;
+    text-align: center;
+}
+
+.contact-title {
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.contact-title span {
+    background: linear-gradient(90deg, #ffcc33, #d4a017, #ffdf70);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.contact-subtitle {
+    color: #ccc;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    margin-bottom: 50px;
+}
+
+/* Layout */
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Left Info Box */
+.contact-info {
+    background: #111;
+    padding: 30px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255,215,0,0.1);
+    text-align: left;
+}
+
+.contact-info h3 {
+    color: gold;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: #ddd;
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+/* Contact Form */
+.contact-form {
+    background: #111;
+    padding: 30px;
+    border-radius: 18px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255,215,0,0.1);
+}
+
+/* Form Group */
+.form-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid gold;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group label {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: #aaa;
+    font-size: 1rem;
+    transition: 0.3s ease;
+    pointer-events: none;
+}
+
+/* Floating Label Animation */
+.form-group input:focus + label,
+.form-group textarea:focus + label,
+.form-group input:valid + label,
+.form-group textarea:valid + label {
+    top: -10px;
+    font-size: 0.85rem;
+    color: gold;
+}
+
+/* Submit Button */
+.send-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ffcc33, #d4a017);
+    color: black;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px gold;
+}
+
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Poppins", sans-serif;
+}
+
+
+footer {
+width: 100%;
+background: linear-gradient(135deg, #000000, #1a1a1a);
+padding: 50px 20px;
+color: gold;
+border-top: 2px solid gold;
+}
+
+
+.footer-container {
+max-width: 1300px;
+margin: auto;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+}
+
+
+.footer-col h3 {
+font-size: 1.7rem;
+margin-bottom: 18px;
+color: gold;
+border-left: 4px solid gold;
+padding-left: 10px;
+}
+
+
+.footer-col p,
+.footer-col a {
+font-size: 1.1rem;
+line-height: 1.7;
+color: #d4c26b;
+text-decoration: none;
+transition: 0.3s;
+}
+
+
+.footer-col a:hover {
+color: gold;
+padding-left: 6px;
+}
+
+
+.social-links a {
+display: inline-block;
+margin-right: 10px;
+font-size: 1.5rem;
+color: gold;
+transition: 0.3s;
+}
+ </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Smart Quiz</div>
+
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+
+      <li class="dropdown">
+        <a href="catagory.html">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="gk.html">General Knowledge</a>
+          <a href="sci1.html">Science</a>
+          <a href="math1.html">Maths</a>
+          <a href="">Sports</a>
+        </div>
+      </li>
+
+      <li><a href="lead.html">Leaderboard</a></li>
+      <li><a href="projects.html">Other Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+
+   <!-- Hero Content -->
+<section class="hero">
+  <h1>Smart Quiz</h1>
+    <p>Challenge your mind. Boost your knowledge. Become a quiz master.</p>
+
+    <div class="hero-buttons">
+      <a href="gk.html" class="btn btn-start">Start Quiz</a>
+      <a href="catagory.html" class="btn btn-explore">Explore Categories</a>
+    </div>
+
+  </section>
+
+
+
+
+<section class="quiz-section">
+    <h2 class="quiz-title">Choose Your <span>Quiz Category</span></h2>
+    <p class="quiz-subtitle">Select a topic below and begin your Smart Quiz journey!</p>
+
+    <div class="quiz-grid">
+
+        <!-- ===== SUBJECT 1: GENERAL KNOWLEDGE ===== -->
+        <div class="quiz-card">
+            <h3>General Knowledge 1</h3>
+            <p>Test your common facts & awareness.</p>
+            <button class="start-btn"><a href="gk.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>General Knowledge 2</h3>
+            <p>Dive deeper into global awareness.</p>
+            <button class="start-btn"><a href="gk2.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>General Knowledge 3</h3>
+            <p>Improve your GK with fun questions.</p>
+            <button class="start-btn"><a href="gk3.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>General Knowledge 4</h3>
+            <p>Challenge your GK skills!</p>
+            <button class="start-btn"><a href="gk4.html">Start Quiz</a></button>
+        </div>
+
+        <!-- ===== SUBJECT 2: SCIENCE ===== -->
+        <div class="quiz-card">
+            <h3>Science 1</h3>
+            <p>Explore the world of science.</p>
+            <button class="start-btn"><a href="sci1.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Science 2</h3>
+            <p>Physics, Chemistry, Biology.</p>
+            <button class="start-btn"><a href="sci2.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Science 3</h3>
+            <p>Scientific concepts simplified.</p>
+            <button class="start-btn"><a href="sci3.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Science 4</h3>
+            <p>Test your scientific IQ.</p>
+            <button class="start-btn"><a href="sci4.html">Start Quiz</a></button>
+        </div>
+
+        <!-- ===== SUBJECT 3: MATHEMATICS ===== -->
+        <div class="quiz-card">
+            <h3>Mathematics 1</h3>
+            <p>Boost your problem-solving power.</p>
+            <button class="start-btn"><a href="math1.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Mathematics 2</h3>
+            <p>Numbers, equations, logic fun.</p>
+            <button class="start-btn"><a href="math2.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Mathematics 3</h3>
+            <p>Sharpen your math skills.</p>
+            <button class="start-btn"><a href="math3.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Mathematics 4</h3>
+            <p>Challenge your numeric speed!</p>
+            <button class="start-btn"><a href="math4.html">Start Quiz</a></button>
+        </div>
+
+        <!-- ===== SUBJECT 4: COMPUTER ===== -->
+        <div class="quiz-card">
+            <h3>Computer 1</h3>
+            <p>Basics of computers & IT.</p>
+            <button class="start-btn"><a href="comp1.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Computer 2</h3>
+            <p>Programming logic & basics.</p>
+            <button class="start-btn"><a href="comp2.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Computer 3</h3>
+            <p>Hardware, software & tech.</p>
+            <button class="start-btn"><a href="comp3.html">Start Quiz</a></button>
+        </div>
+
+        <div class="quiz-card">
+            <h3>Computer 4</h3>
+            <p>Improve your IT knowledge.</p>
+            <button class="start-btn"><a href="comp4.html">Start Quiz</a></button>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="leaderboard-section">
+    <h2 class="leaderboard-title">Smart Quiz <span>Leaderboard</span></h2>
+    <p class="leaderboard-subtitle">Top performers of the Smart Quiz platform</p>
+
+    <div class="leaderboard-container">
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+
+            <tbody id="leaderboard-body">
+                <!-- Rows added using JS -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+<section class="about-section" id="about">
+    <div class="about-container">
+
+        <h2 class="about-title">About <span>Smart Quiz</span></h2>
+        <div class="gold-divider"></div>
+
+        <p class="about-text">
+            Smart Quiz is a modern and interactive platform designed to make learning fun, engaging, 
+            and intelligent. We bring powerful quiz modules built with logic, speed, and knowledge 
+            that help students, learners, and quiz lovers improve their skills every day.
+        </p>
+
+        <div class="about-features">
+
+            <div class="feature-card">
+                <h3>🧠 Intelligent Quizzes</h3>
+                <p>High-quality questions designed to enhance your critical thinking and knowledge.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔥 Real-Time Scoring</h3>
+                <p>Instant feedback, scoring, and ranking system for an exciting quiz experience.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🏆 Leaderboard</h3>
+                <p>Compete with others and secure your place on the golden leaderboard.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📱 Fully Responsive</h3>
+                <p>Smart Quiz works smoothly on mobile, tablets, and desktop devices.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="contact-section" id="contact">
+    <h2 class="contact-title">Contact <span>Smart Quiz</span></h2>
+    <p class="contact-subtitle">Have any questions? Feel free to reach out to us anytime.</p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>📞 Get In Touch</h3>
+            <p>We are always here to assist you regarding quizzes, scores or technical issues.</p>
+
+            <p><strong>Email:</strong> rg936073@gmail.com</p>
+            <p><strong>Phone:</strong> +91 9335435541</p>
+            <p><strong>Address:</strong> Kathui, Bidhanu 209214, Kanpur, India</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <input type="text" required>
+                <label>Your Name</label>
+            </div>
+
+            <div class="form-group">
+                <input type="email" required>
+                <label>Email Address</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" required>
+                <label>Subject</label>
+            </div>
+
+            <div class="form-group">
+                <textarea rows="5" required></textarea>
+                <label>Your Message</label>
+            </div>
+
+            <button type="submit" class="send-btn">Send Message</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+<div class="footer-container">
+
+
+<div class="footer-col">
+<h3>Smart Quiz</h3>
+<p>Your ultimate platform to boost knowledge, improve skills, and test your intelligence with fun quizzes!</p>
+</div>
+
+
+<div class="footer-col">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a><br />
+<a href="catagory.html">Categories</a><br />
+<a href="lead.html">Leaderboard</a><br />
+<a href="about.html">About Us</a><br />
+<li><a href="projects.html">Other Projects</a></li>
+<a href="contact.html">Contact Us</a>
+</div>
+
+
+<div class="footer-col">
+<h3>Contact Info</h3>
+<p>Email: rg936073@gmail.com</p>
+<p>Phone: +91 9335435541</p>
+<p>Location: Kathui, Bidhanu 209214, Kanpur Nagar, U.P. ,India</p>
+</div>
+
+
+<div class="footer-col">
+<h3>Follow Us</h3>
+<div class="social-links">
+<a href="#">📘</a>
+<a href="#">📸</a>
+<a href="#">▶️</a>
+<a href="#">🐦</a>
+</div>
+</div>
+
+
+</div>
+
+
+</footer>
+
+  <script>
+    // Dropdown hover
+    document.querySelectorAll('.dropdown').forEach(drop => {
+      drop.addEventListener('mouseenter', () => {
+        drop.querySelector('.dropdown-menu').style.display = 'flex';
+      });
+      drop.addEventListener('mouseleave', () => {
+        drop.querySelector('.dropdown-menu').style.display = 'none';
+      });
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Gold glowing particles animation
+const particles = document.getElementById("particles");
+
+function createParticle() {
+    const particle = document.createElement("span");
+    particle.classList.add("particle");
+
+    let size = Math.random() * 6 + 4;
+    let x = Math.random() * window.innerWidth;
+
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+    particle.style.left = x + "px";
+
+    particles.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 4000);
+}
+
+setInterval(createParticle, 120);
+
+
+
+const quizButtons = document.querySelectorAll(".start-btn");
+
+quizButtons.forEach(btn => {
+    btn.addEventListener("mouseenter", () => {
+        btn.style.boxShadow = "0 0 28px gold";
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        btn.style.boxShadow = "none";
+    });
+});
+
+
+// Sample leaderboard data
+let players = [
+    { name: "Ravi Kumar", score: 98 },
+    { name: "Ankit Sharma", score: 92 },
+    { name: "Pooja Singh", score: 87 },
+    { name: "Rahul Verma", score: 80 },
+    { name: "Aditi Mishra", score: 78 },
+    { name: "Karan Patel", score: 75 }
+];
+
+// Sort by score (high → low)
+players.sort((a, b) => b.score - a.score);
+
+// Add players to the table
+let tbody = document.getElementById("leaderboard-body");
+
+players.forEach((player, index) => {
+    let rank = index + 1;
+    let medalClass = "";
+
+    if (rank === 1) medalClass = "rank-1";
+    else if (rank === 2) medalClass = "rank-2";
+    else if (rank === 3) medalClass = "rank-3";
+
+    tbody.innerHTML += `
+        <tr>
+            <td class="${medalClass}">${rank}</td>
+            <td>${player.name}</td>
+            <td>${player.score}</td>
+        </tr>
+    `;
+});
+
+
+// Glow animation for About Us feature cards
+const featureCards = document.querySelectorAll(".feature-card");
+
+featureCards.forEach(card => {
+    card.addEventListener("mouseenter", () => {
+        card.style.boxShadow = "0 0 25px gold";
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.boxShadow = "0 0 10px rgba(255,215,0,0.2)";
+    });
+});
+
+
+// Form submit alert message
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Thank you! Your message has been sent successfully.");
+});
+
+// Button glow effect
+const sendBtn = document.querySelector(".send-btn");
+sendBtn.addEventListener("mouseenter", () => {
+    sendBtn.style.boxShadow = "0 0 25px gold";
+});
+sendBtn.addEventListener("mouseleave", () => {
+    sendBtn.style.boxShadow = "none";
+});
+
+
+ for (let i = 0; i < 35; i++) {
+        let particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = Math.random() * 100 + "vh";
+        particle.style.animationDelay = Math.random() * 3 + "s";
+        particle.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(particle);
+      }
+  </script>
+
+</body>
+</html>

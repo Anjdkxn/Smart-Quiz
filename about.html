@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Quiz — About Us</title>
+  <link rel="shorcut icon" href="icon.jpg">
+
+  <style>
+
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+   
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      background: #000;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid gold;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: gold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    ul li a {
+      text-decoration: none;
+      color: gold;
+      font-size: 18px;
+      font-weight: 500;
+      position: relative;
+      padding: 5px;
+      transition: 0.3s;
+    }
+
+    ul li a:hover {
+      color: #fff;
+    }
+
+    /* DROPDOWN */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: #111;
+      padding: 15px 0;
+      min-width: 180px;
+      border: 1px solid gold;
+      border-radius: 8px;
+      display: none;
+      flex-direction: column;
+      animation: fadeIn 0.3s;
+    }
+
+    .dropdown-menu a {
+      padding: 10px 20px;
+      display: block;
+      font-size: 16px;
+      color: gold;
+    }
+
+    .dropdown-menu a:hover {
+      background: gold;
+      color: black;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MOBILE MENU */
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      color: gold;
+      cursor: pointer;
+    }
+
+    @media (max-width: 850px) {
+      ul {
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        flex-direction: column;
+        background: #000;
+        width: 100%;
+        padding: 30px 0;
+        border-top: 2px solid gold;
+        transition: 0.4s;
+      }
+
+      ul.active {
+        left: 0;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+    
+    
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    /* MAIN PAGE (90vh) */
+    .about-page {
+      height: 90vh;
+      background: linear-gradient(135deg, #000 40%, #111 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      align-items: center;
+      gap: 40px;
+      padding: 20px;
+    }
+
+    /* Heading */
+    .about-title {
+      font-size: 48px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffbf00, #f7d77d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    /* Paragraph */
+    .about-text {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #ddd;
+    }
+
+    /* Owner Image */
+    .owner-img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ffbf00;
+      box-shadow: 0 0 30px rgba(255, 191, 0, 0.6);
+      margin-bottom: 15px;
+      animation: glow 3s infinite;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 20px rgba(255,191,0,0.4); }
+      50% { box-shadow: 0 0 40px rgba(255,191,0,0.7); }
+      100% { box-shadow: 0 0 20px rgba(255,191,0,0.4); }
+    }
+
+    /* Fade-in animation */
+    .animate {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1.2s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-title { font-size: 34px; }
+      .about-text { font-size: 16px; }
+      .owner-img { width: 200px; height: 200px; }
+    }
+
+
+    * {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Poppins", sans-serif;
+}
+
+
+footer {
+width: 100%;
+background: linear-gradient(135deg, #000000, #1a1a1a);
+padding: 50px 20px;
+color: gold;
+border-top: 2px solid gold;
+}
+
+
+.footer-container {
+max-width: 1300px;
+margin: auto;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+}
+
+
+.footer-col h3 {
+font-size: 1.7rem;
+margin-bottom: 18px;
+color: gold;
+border-left: 4px solid gold;
+padding-left: 10px;
+}
+
+
+.footer-col p,
+.footer-col a {
+font-size: 1.1rem;
+line-height: 1.7;
+color: #d4c26b;
+text-decoration: none;
+transition: 0.3s;
+}
+
+
+.footer-col a:hover {
+color: gold;
+padding-left: 6px;
+}
+
+
+.social-links a {
+display: inline-block;
+margin-right: 10px;
+font-size: 1.5rem;
+color: gold;
+transition: 0.3s;
+}
+  </style>
+</head>
+
+<body>
+ <nav>
+    <div class="logo">Smart Quiz</div>
+
+    <div class="menu-btn" id="menuBtn">☰</div>
+
+    <ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+
+      <li class="dropdown">
+        <a href="catagory.html">Categories ▾</a>
+        <div class="dropdown-menu">
+          <a href="#">General Knowledge</a>
+          <a href="#">Science</a>
+          <a href="#">Maths</a>
+          <a href="#">Sports</a>
+        </div>
+      </li>
+
+      <li><a href="lead.html">Leaderboard</a></li>
+      <li><a href="projects.html">Other Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <section class="about-page">
+    <div class="about-container animate">
+
+      <!-- LEFT: TEXT -->
+      <div>
+        <h1 class="about-title">About Smart Quiz</h1>
+        <p class="about-text">
+          Smart Quiz is a modern education platform designed to improve  
+          your knowledge through fun, interactive, and competitive quizzes.  
+          With categories ranging from General Knowledge to Science,  
+          Current Affairs, Mathematics, and more — Smart Quiz helps learners  
+          of all ages sharpen their skills daily.
+          <br><br>
+          Our mission is to make learning simple, enjoyable, and accessible  
+          to everyone. With high-quality questions, fast performance,  
+          and beautiful design — Smart Quiz gives you the perfect  
+          learning experience.
+        </p>
+      </div>
+
+      <!-- RIGHT: OWNER IMAGE & NAME -->
+      <div style="text-align:center;">
+        <img src="55.png" alt="Owner" class="owner-img">
+        <h2 style="color:#ffbf00; margin-top:5px;">Founder & Owner</h2>
+        <p style="opacity:0.8;">Ankush Gautam</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer>
+<div class="footer-container">
+
+
+<div class="footer-col">
+<h3>Smart Quiz</h3>
+<p>Your ultimate platform to boost knowledge, improve skills, and test your intelligence with fun quizzes!</p>
+</div>
+
+
+<div class="footer-col">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a><br />
+<a href="catagory.html">Categories</a><br />
+<a href="lead.html">Leaderboard</a><br />
+<a href="about.html">About Us</a><br />
+<li><a href="projects.html">Other Projects</a></li>
+<a href="contact.html">Contact Us</a>
+</div>
+
+
+<div class="footer-col">
+<h3>Contact Info</h3>
+<p>Email: rg936073@gmail.com</p>
+<p>Phone: +91 9335435541</p>
+<p>Location: Kathui, Bidhanu 209214, Kanpur Nagar, U.P. ,India</p>
+</div>
+
+
+<div class="footer-col">
+<h3>Follow Us</h3>
+<div class="social-links">
+<a href="#">📘</a>
+<a href="#">📸</a>
+<a href="#">▶️</a>
+<a href="#">🐦</a>
+</div>
+</div>
+
+
+</div>
+
+
+</footer>
+
+  <script>
+
+     // Dropdown hover
+    document.querySelectorAll('.dropdown').forEach(drop => {
+      drop.addEventListener('mouseenter', () => {
+        drop.querySelector('.dropdown-menu').style.display = 'flex';
+      });
+      drop.addEventListener('mouseleave', () => {
+        drop.querySelector('.dropdown-menu').style.display = 'none';
+      });
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+
+    // Fade-in on scroll
+    const element = document.querySelector(".animate");
+    function showOnScroll() {
+      const top = element.getBoundingClientRect().top;
+      const screenHeight = window.innerHeight - 100;
+      if (top < screenHeight) {
+        element.classList.add("show");
+      }
+    }
+    window.addEventListener("scroll", showOnScroll);
+    showOnScroll();
+  </script>
+
+</body>
+</html>

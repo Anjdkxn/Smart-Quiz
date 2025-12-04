@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Quiz - Computer 1</title>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#000; color:#fff; }
+.header { text-align:center; padding:25px 10px; background: linear-gradient(135deg, #d4af37, #b8860b); color:#000; font-size:32px; font-weight:700; letter-spacing:1px; }
+.subheader { font-size:18px; font-weight:500; }
+.container { width:92%; max-width:900px; margin:30px auto; padding:20px; background:#111; border:2px solid #d4af37; border-radius:15px; box-shadow:0 0 20px rgba(212,175,55,0.6); }
+.timer-box { width:100%; background:#333; border-radius:10px; overflow:hidden; margin-bottom:20px; border:2px solid #d4af37; }
+.timer-fill { height:18px; width:100%; background:#d4af37; transition:width linear; }
+#timeText { text-align:right; margin-top:5px; font-size:16px; color:#d4af37; }
+.question { font-size:22px; font-weight:600; margin-bottom:20px; }
+.options button { width:100%; padding:15px; margin:10px 0; background:#222; border:2px solid #d4af37; color:#d4af37; font-size:16px; border-radius:10px; cursor:pointer; transition:0.3s; }
+.options button:hover { background:#d4af37; color:#000; }
+.options button.correct { background:green !important; color:#fff !important; border-color:green !important; }
+.options button.wrong { background:red !important; color:#fff !important; border-color:red !important; }
+#nextBtn { margin-top:20px; width:100%; padding:15px; background:#d4af37; border:none; color:#000; font-size:18px; border-radius:10px; cursor:pointer; font-weight:600; letter-spacing:1px; }
+#resultBox { display:none; text-align:center; margin-top:20px; padding:20px; background:#222; border-radius:10px; border:2px solid #d4af37; }
+#restartBtn { padding:12px 25px; background:#d4af37; border:none; border-radius:10px; font-size:18px; margin-top:15px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="header">SMART QUIZ - COMPUTER 1<br><span class='subheader'>Basics of computers & IT</span></div>
+<div class="container">
+<div class="timer-box"><div class="timer-fill" id="timerBar"></div></div>
+<div id="timeText">Time Left: <span id="time">30</span>s</div>
+<div class="question" id="questionText"></div>
+<div class="options" id="optionsBox"></div>
+<button id="nextBtn" onclick="nextQuestion()">Next</button>
+<div id="resultBox">
+<h2>Your Score: <span id="scoreText"></span>/15</h2>
+<button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
+</div>
+</div>
+<script>
+const questions = [
+{q:"What does CPU stand for?", o:["Central Process Unit","Central Processing Unit","Computer Personal Unit","Central Performance Unit"], a:1},
+{q:"Which device is used to input data into a computer?", o:["Monitor","Keyboard","Printer","Speaker"], a:1},
+{q:"Which memory is volatile?", o:["ROM","RAM","Flash","SSD"], a:1},
+{q:"What does IT stand for?", o:["Information Technology","Internet Technology","Internal Transfer","Interactive Tools"], a:0},
+{q:"Which of these is an output device?", o:["Mouse","Printer","Keyboard","Scanner"], a:1},
+{q:"Which of the following is software?", o:["Monitor","Mouse","Word Processor","Printer"], a:2},
+{q:"What is the brain of the computer?", o:["CPU","RAM","Motherboard","Hard Disk"], a:0},
+{q:"Which is permanent memory?", o:["ROM","RAM","Cache","Virtual Memory"], a:0},
+{q:"Which of these is an operating system?", o:["Microsoft Word","Windows 10","Google Chrome","Excel"], a:1},
+{q:"Which language is used by computers to understand instructions?", o:["High-level language","Machine language","Assembly","C++"], a:1},
+{q:"What is the function of a router?", o:["Store data","Send emails","Connect networks","Run programs"], a:2},
+{q:"Which device is used to display output?", o:["Monitor","Keyboard","Mouse","Scanner"], a:0},
+{q:"Which part of computer stores permanent data?", o:["RAM","Hard Disk","CPU","Cache"], a:1},
+{q:"Which of the following is an input device?", o:["Monitor","Printer","Scanner","Speaker"], a:2},
+{q:"Which of these is a computer programming language?", o:["HTML","Windows","Excel","Chrome"], a:0}
+];
+let index=0; let score=0; let timeLeft=30; let timer;
+function loadQuestion(){
+clearInterval(timer); timeLeft=30; document.getElementById("time").innerText=timeLeft; document.getElementById("timerBar").style.width="100%";
+timer=setInterval(()=>{timeLeft--; document.getElementById("time").innerText=timeLeft; document.getElementById("timerBar").style.width=(timeLeft/30*100)+"%"; if(timeLeft<=0){clearInterval(timer); nextQuestion();}},1000);
+let q=questions[index]; document.getElementById("questionText").innerText=(index+1)+". "+q.q; let optBox=document.getElementById("optionsBox"); optBox.innerHTML=''; q.o.forEach((opt,i)=>{let btn=document.createElement("button"); btn.innerText=opt; btn.onclick=()=>checkAnswer(i,btn); optBox.appendChild(btn);});}
+function checkAnswer(i,btn){ let correct=questions[index].a; document.querySelectorAll(".options button").forEach(b=>b.disabled=true); if(i===correct){btn.classList.add("correct"); score++;}else{btn.classList.add("wrong"); document.querySelectorAll(".options button")[correct].classList.add("correct");}}
+function nextQuestion(){index++; if(index>=questions.length){finishQuiz();} else{loadQuestion();}}
+function finishQuiz(){document.getElementById("resultBox").style.display="block"; document.getElementById("scoreText").innerText=score; document.getElementById("questionText").style.display="none"; document.getElementById("optionsBox").style.display="none"; document.getElementById("nextBtn").style.display="none"; document.getElementById("timeText").style.display="none"; document.querySelector(".timer-box").style.display="none";}
+function restartQuiz(){index=0; score=0; document.getElementById("resultBox").style.display="none"; document.getElementById("questionText").style.display="block"; document.getElementById("optionsBox").style.display="block"; document.getElementById("nextBtn").style.display="block"; document.getElementById("timeText").style.display="block"; document.querySelector(".timer-box").style.display="block"; loadQuestion();}
+loadQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Quiz - General Knowledge 1</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: #000;
+        color: #fff;
+    }
+    .header {
+        text-align: center;
+        padding: 25px 10px;
+        background: linear-gradient(135deg, #d4af37, #b8860b);
+        color: #000;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+    .container {
+        width: 92%;
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+        background: #111;
+        border: 2px solid #d4af37;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(212,175,55,0.6);
+    }
+    .timer-box {
+        width: 100%;
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        border: 2px solid #d4af37;
+    }
+    .timer-fill {
+        height: 18px;
+        width: 100%;
+        background: #d4af37;
+        transition: width linear;
+    }
+    #timeText {
+        text-align: right;
+        margin-top: 5px;
+        font-size: 16px;
+        color: #d4af37;
+    }
+    .question {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .options button {
+        width: 100%;
+        padding: 15px;
+        margin: 10px 0;
+        background: #222;
+        border: 2px solid #d4af37;
+        color: #d4af37;
+        font-size: 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .options button:hover {
+        background: #d4af37;
+        color: #000;
+    }
+    .options button.correct {
+        background: green !important;
+        color: #fff !important;
+        border-color: green !important;
+    }
+    .options button.wrong {
+        background: red !important;
+        color: #fff !important;
+        border-color: red !important;
+    }
+    #nextBtn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 15px;
+        background: #d4af37;
+        border: none;
+        color: #000;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+    #resultBox {
+        display: none;
+        text-align: center;
+        margin-top: 20px;
+        padding: 20px;
+        background: #222;
+        border-radius: 10px;
+        border: 2px solid #d4af37;
+    }
+    #restartBtn {
+        padding: 12px 25px;
+        background: #d4af37;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        margin-top: 15px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<div class="header">SMART QUIZ - GENERAL KNOWLEDGE 1</div>
+
+<div class="container">
+    <div class="timer-box"><div class="timer-fill" id="timerBar"></div></div>
+    <div id="timeText">Time Left: <span id="time">30</span>s</div>
+
+    <div class="question" id="questionText"></div>
+    <div class="options" id="optionsBox"></div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div id="resultBox">
+        <h2>Your Score: <span id="scoreText"></span>/15</h2>
+        <button id="restartBtn" onclick="restartQuiz()">Restart Quiz</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {q:"Which planet is known as the Red Planet?", o:["Earth","Mars","Venus","Jupiter"], a:1},
+    {q:"Who wrote the national anthem of India?", o:["Bankim Chandra","Tagore","Gandhi","Nehru"], a:1},
+    {q:"Which is the largest ocean?", o:["Atlantic","Indian","Pacific","Arctic"], a:2},
+    {q:"Who discovered gravity?", o:["Newton","Einstein","Tesla","Edison"], a:0},
+    {q:"Capital of Australia?", o:["Sydney","Melbourne","Canberra","Perth"], a:2},
+    {q:"Fastest land animal?", o:["Cheetah","Lion","Horse","Tiger"], a:0},
+    {q:"Hottest planet?", o:["Mercury","Venus","Mars","Saturn"], a:1},
+    {q:"Largest mammal?", o:["Elephant","Blue Whale","Giraffe","Shark"], a:1},
+    {q:"Who invented the telephone?", o:["Edison","Graham Bell","Tesla","Marconi"], a:1},
+    {q:"Smallest continent?", o:["Europe","Australia","Antarctica","South America"], a:1},
+    {q:"Taj Mahal was built by?", o:["Akbar","Shah Jahan","Aurangzeb","Humayun"], a:1},
+    {q:"Largest river?", o:["Nile","Amazon","Ganga","Yangtze"], a:1},
+    {q:"Who painted Mona Lisa?", o:["Van Gogh","Picasso","Da Vinci","Rembrandt"], a:2},
+    {q:"Chemical symbol of Gold?", o:["Ag","Go","Au","Gd"], a:2},
+    {q:"Longest bone in human body?", o:["Skull","Ribs","Femur","Spine"], a:2}
+];
+
+let index = 0;
+let score = 0;
+let timeLeft = 30;
+let timer;
+
+function loadQuestion() {
+    clearInterval(timer);
+    timeLeft = 30;
+    document.getElementById("time").innerText = timeLeft;
+    document.getElementById("timerBar").style.width = "100%";
+
+    timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").innerText = timeLeft;
+        document.getElementById("timerBar").style.width = (timeLeft/30*100) + "%";
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            nextQuestion();
+        }
+    }, 1000);
+
+    let q = questions[index];
+    document.getElementById("questionText").innerText = (index+1)+". "+q.q;
+
+    let optBox = document.getElementById("optionsBox");
+    optBox.innerHTML = "";
+
+    q.o.forEach((opt, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i, btn);
+        optBox.appendChild(btn);
+    });
+}
+
+function checkAnswer(i, btn) {
+    let correct = questions[index].a;
+    let optionButtons = document.querySelectorAll(".options button");
+
+    optionButtons.forEach(b => b.disabled = true);
+
+    if (i === correct) {
+        btn.classList.add("correct");
+        score++;
+    } else {
+        btn.classList.add("wrong");
+        optionButtons[correct].classList.add("correct");
+    }
+}
+
+function nextQuestion() {
+    index++;
+    if (index >= questions.length) {
+        finishQuiz();
+    } else {
+        loadQuestion();
+    }
+}
+
+function finishQuiz() {
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("scoreText").innerText = score;
+    document.getElementById("questionText").style.display = "none";
+    document.getElementById("optionsBox").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("timeText").style.display = "none";
+    document.querySelector(".timer-box").style.display = "none";
+}
+
+function restartQuiz() {
+    index = 0;
+    score = 0;
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("questionText").style.display = "block";
+    document.getElementById("optionsBox").style.display = "block";
+    document.getElementById("nextBtn").style.display = "block";
+    document.getElementById("timeText").style.display = "block";
+    document.querySelector(".timer-box").style.display = "block";
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
